@@ -224,19 +224,18 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
         {/* Layer 5: Bottom Action HUD */}
         <div className="relative z-30 max-w-[1380px] w-full mx-auto flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4">
-          {/* Left: Tactile Test Shutter + Quick Shell Color Swatches */}
+          {/* Left: Tactile Test Shutter + Quick Shell Color Keycaps */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
             <button
               type="button"
               onClick={handleTestShutter}
               onMouseEnter={() => setShutterHover(true)}
               onMouseLeave={() => setShutterHover(false)}
-              className="inline-flex items-center gap-2 font-bold text-xs tracking-wider px-4 py-2.5 rounded-full border-2 active:translate-y-0.5 transition-all duration-150"
+              className="inline-flex items-center gap-2 font-bold text-xs tracking-wider px-4 py-2.5 rounded-xl border-2 border-[#111827] active:translate-y-[3px] transition-all duration-150"
               style={{
                 backgroundColor: shutterHover ? theme.shutterHoverBg : theme.shutterBg,
                 color: theme.shutterText,
-                borderColor: theme.shutterBorder,
-                boxShadow: `0 3px 0 ${theme.shutterBorder}`,
+                boxShadow: '0 4px 0 #111827',
               }}
             >
               <Camera className="w-4 h-4" />
@@ -246,10 +245,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             <div
               role="radiogroup"
               aria-label="Camera edition colorway"
-              className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 shadow-sm border transition-colors duration-300"
+              className="inline-flex items-center gap-2 rounded-xl px-2.5 py-2 border-2 border-[#111827] transition-colors duration-300"
               style={{
                 backgroundColor: theme.surfaceBg,
-                borderColor: theme.border,
+                boxShadow: '0 4px 0 #111827',
               }}
             >
               {CAMERA_COLORWAYS.map((c) => {
@@ -263,13 +262,14 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                     aria-label={c.name}
                     title={c.name}
                     onClick={() => onSelectColorway(c.id)}
-                    className={`w-6 h-6 rounded-full border-2 transition-transform duration-150 ${
-                      active ? 'scale-110' : 'hover:scale-105'
+                    className={`w-7 h-7 rounded-lg border-2 border-[#111827] transition-all duration-150 active:translate-y-[2px] ${
+                      active ? '-translate-y-0.5' : 'hover:-translate-y-0.5 opacity-85 hover:opacity-100'
                     }`}
                     style={{
                       backgroundColor: c.swatchHex,
-                      borderColor: active ? theme.headline : 'rgba(17, 24, 39, 0.22)',
-                      boxShadow: active ? `0 0 0 2px ${theme.surfaceBg}, 0 0 0 4px ${theme.border}` : undefined,
+                      boxShadow: active
+                        ? `0 3px 0 #111827, 0 0 0 2px ${theme.surfaceBg}, 0 0 0 4px #111827`
+                        : '0 2px 0 #111827',
                     }}
                   />
                 );
@@ -277,18 +277,18 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             </div>
           </div>
 
-          {/* Right: ZERO INK Spec Tag + Tactile 3D Pre-Order CTA */}
+          {/* Right: ZERO INK Spec Keycap + Tactile 3D Pre-Order CTA */}
           <div className="flex flex-col items-center sm:items-end gap-2.5">
             <div
-              className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider shadow-sm border transition-colors duration-300"
+              className="inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider border-2 border-[#111827] transition-colors duration-300"
               style={{
                 backgroundColor: theme.surfaceBg,
-                borderColor: theme.border,
                 color: theme.ink,
+                boxShadow: '0 3px 0 #111827',
               }}
             >
               <span
-                className="w-2.5 h-2.5 rounded-full shrink-0"
+                className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
                 style={{ backgroundColor: theme.badgeBg }}
                 aria-hidden="true"
               />
@@ -298,11 +298,11 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             <button
               type="button"
               onClick={onPreOrder}
-              className="tactile-btn font-bold text-sm sm:text-base tracking-wide px-7 sm:px-9 py-3.5 rounded-full inline-flex items-center gap-2.5 whitespace-nowrap tabular-nums"
+              className="tactile-btn font-bold text-sm sm:text-base tracking-wide px-7 sm:px-9 py-3.5 rounded-xl inline-flex items-center gap-2.5 whitespace-nowrap tabular-nums"
             >
               {theme.id === 'chalk' && (
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
                   style={{ backgroundColor: theme.ctaAccentDot }}
                   aria-hidden="true"
                 />

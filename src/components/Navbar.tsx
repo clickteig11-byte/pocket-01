@@ -12,10 +12,10 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, onOpenCart }) => {
   return (
     <header
-      className="fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b transition-colors duration-300"
+      className="fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b-2 transition-colors duration-300"
       style={{
         backgroundColor: theme.navBg,
-        borderColor: theme.border,
+        borderColor: '#111827',
       }}
     >
       <nav
@@ -83,10 +83,11 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, on
             <span>PRE-ORDER</span>
             {cartCount > 0 ? (
               <span
-                className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full tabular-nums transition-colors duration-300"
+                className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-lg border-2 border-[#111827] tabular-nums transition-colors duration-300"
                 style={{
                   backgroundColor: theme.primary,
                   color: theme.primaryText,
+                  boxShadow: '0 2px 0 #111827',
                 }}
               >
                 <ShoppingBag className="w-3 h-3" style={{ color: theme.id === 'chalk' ? theme.badgeBg : theme.primaryText }} />
@@ -94,10 +95,9 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, on
               </span>
             ) : (
               <span
-                className="w-2.5 h-2.5 rounded-full inline-block transition-colors duration-300"
+                className="w-2.5 h-2.5 rounded-sm border border-[#111827] inline-block transition-colors duration-300"
                 style={{
-                  backgroundColor: theme.id === 'marigold' ? 'rgba(37, 99, 235, 0.30)' : theme.badgeBg,
-                  boxShadow: theme.id === 'chalk' ? '0 0 0 1.5px #111827' : undefined,
+                  backgroundColor: theme.badgeBg,
                 }}
                 aria-hidden="true"
               />

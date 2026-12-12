@@ -23,7 +23,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
           {/* Left: Hardware Blueprint Specs */}
           <div className="lg:col-span-7">
             <h2
-              className="font-fredoka font-bold text-4xl sm:text-5xl uppercase leading-[0.96] transition-colors duration-300"
+              className="font-fredoka font-bold text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.94] tracking-tight transition-colors duration-300"
               style={{ color: theme.headline }}
             >
               POCKET HARDWARE BLUEPRINT
@@ -36,10 +36,10 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
             </p>
 
             <div
-              className="rounded-3xl border overflow-hidden shadow-sm transition-colors duration-300"
+              className="rounded-2xl border-2 border-[#111827] overflow-hidden transition-colors duration-300"
               style={{
                 backgroundColor: theme.surfaceBg,
-                borderColor: theme.border,
+                boxShadow: '0 6px 0 #111827',
               }}
             >
               {CAMERA_SPECS.map((row, idx) => (
@@ -47,7 +47,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
                   key={row.label}
                   className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors duration-300"
                   style={{
-                    borderBottom: idx < CAMERA_SPECS.length - 1 ? `1px solid ${theme.border}` : 'none',
+                    borderBottom: idx < CAMERA_SPECS.length - 1 ? '2px solid #111827' : 'none',
                   }}
                 >
                   <div>
@@ -74,21 +74,22 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
 
           {/* Right: Live Viewfinder Sticker Dial Preview */}
           <div
-            className="lg:col-span-5 rounded-3xl border p-6 sm:p-8 shadow-sm transition-colors duration-300"
+            className="lg:col-span-5 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 transition-colors duration-300"
             style={{
               backgroundColor: theme.surfaceBg,
-              borderColor: theme.border,
+              boxShadow: '0 6px 0 #111827',
             }}
           >
             <div className="flex items-center justify-between gap-2 mb-4">
-              <h3 className="font-fredoka font-bold text-2xl" style={{ color: theme.ink }}>
+              <h3 className="font-fredoka font-bold text-2xl tracking-tight" style={{ color: theme.ink }}>
                 4-STOCK FILM DIAL
               </h3>
               <span
-                className="text-[11px] font-bold px-2.5 py-1 rounded-full"
+                className="text-[11px] font-bold px-2.5 py-1 rounded-lg border-2 border-[#111827]"
                 style={{
                   backgroundColor: theme.badgeBg,
                   color: theme.badgeText,
+                  boxShadow: '0 2px 0 #111827',
                 }}
               >
                 TAP TO PREVIEW
@@ -96,8 +97,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
             </div>
 
             <div
-              className="drafting-grid rounded-2xl border p-6 flex items-center justify-center gap-4 transition-colors duration-300"
-              style={{ borderColor: theme.border }}
+              className="drafting-grid rounded-xl border-2 border-[#111827] p-6 flex items-center justify-center gap-4 transition-colors duration-300"
             >
               <img
                 src="/assets/sticker-polaroid-dog.png"
@@ -117,7 +117,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
               />
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <div className="mt-5 grid grid-cols-2 gap-3">
               {FILM_FILTERS.map((f) => {
                 const active = f.id === filterId;
                 return (
@@ -125,16 +125,16 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
                     key={f.id}
                     type="button"
                     onClick={() => setFilterId(f.id)}
-                    className="py-2.5 px-3 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors duration-150"
+                    className="py-3 px-3 rounded-xl border-2 border-[#111827] text-xs font-bold inline-flex items-center justify-center gap-2 transition-all duration-150 active:translate-y-[3px]"
                     style={{
                       backgroundColor: active ? theme.primary : theme.canvasBg,
                       color: active ? theme.primaryText : theme.ink,
-                      borderColor: active ? theme.primary : 'rgba(17, 24, 39, 0.15)',
+                      boxShadow: active ? '0 4px 0 #111827' : '0 2px 0 #111827',
                     }}
                   >
                     {active && (
                       <span
-                        className="w-2 h-2 rounded-full shrink-0"
+                        className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
                         style={{ backgroundColor: theme.badgeBg }}
                         aria-hidden="true"
                       />
@@ -159,7 +159,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
           <div className="inline-flex items-center gap-3">
             <span className="font-fredoka font-bold text-xl tracking-tight">POCKET 01 LABS</span>
             <span
-              className="text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-full"
+              className="text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-lg border-2 border-[#111827]"
               style={{
                 backgroundColor: theme.footerAccentBg,
                 color: theme.footerAccentText,

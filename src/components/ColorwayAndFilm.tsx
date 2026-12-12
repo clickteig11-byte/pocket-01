@@ -41,7 +41,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <h2
-              className="font-fredoka font-bold text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.96] transition-colors duration-300"
+              className="font-fredoka font-bold text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.94] tracking-tight transition-colors duration-300"
               style={{ color: theme.headline }}
             >
               PICK YOUR SHELL &amp; ZINK PAPER
@@ -54,40 +54,45 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
             </p>
           </div>
           <div
-            className="inline-flex items-center gap-2 text-xs font-bold tracking-wider tabular-nums transition-colors duration-300"
-            style={{ color: theme.primary }}
+            className="inline-flex items-center gap-2 text-xs font-bold tracking-wider tabular-nums px-3 py-1.5 rounded-xl border-2 border-[#111827] transition-colors duration-300"
+            style={{
+              backgroundColor: theme.surfaceBg,
+              color: theme.ink,
+              boxShadow: '0 3px 0 #111827',
+            }}
           >
             <span
-              className="w-2 h-2 rounded-full shrink-0"
+              className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
               style={{ backgroundColor: theme.badgeBg }}
               aria-hidden="true"
             />
-            <span>BATCH 02 // SHIPS WITH ZERO-INK THERMAL CARTRIDGES</span>
+            <span>BATCH 02 // ZERO-INK THERMAL CARTRIDGES</span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Interactive Colorway Preview */}
           <div
-            className="lg:col-span-6 rounded-3xl border p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-colors duration-300"
+            className="lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300"
             style={{
               backgroundColor: theme.surfaceBg,
-              borderColor: theme.border,
+              boxShadow: '0 6px 0 #111827',
             }}
           >
             <div className="flex items-center justify-between gap-4">
               <div>
                 <span
-                  className="inline-block text-[11px] font-bold tracking-wider px-3 py-1 rounded-full"
+                  className="inline-block text-[11px] font-bold tracking-wider px-3 py-1 rounded-lg border-2 border-[#111827]"
                   style={{
                     backgroundColor: theme.badgeBg,
                     color: theme.badgeText,
+                    boxShadow: '0 2px 0 #111827',
                   }}
                 >
                   {colorway.badge}
                 </span>
                 <h3
-                  className="mt-3 font-fredoka font-bold text-3xl transition-colors duration-300"
+                  className="mt-3 font-fredoka font-bold text-3xl tracking-tight transition-colors duration-300"
                   style={{ color: theme.ink }}
                 >
                   {colorway.name}
@@ -97,7 +102,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                 </p>
               </div>
               <div
-                className="text-right font-bold text-xl tabular-nums transition-colors duration-300"
+                className="text-right font-bold text-2xl tabular-nums transition-colors duration-300"
                 style={{ color: theme.primary }}
               >
                 ${colorway.price}
@@ -105,8 +110,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
             </div>
 
             <div
-              className="my-6 aspect-[4/3] drafting-grid rounded-2xl border flex items-center justify-center p-6 transition-colors duration-300"
-              style={{ borderColor: theme.border }}
+              className="my-6 aspect-[4/3] drafting-grid rounded-xl border-2 border-[#111827] flex items-center justify-center p-6 transition-colors duration-300"
             >
               <img
                 src={colorway.image}
@@ -126,16 +130,15 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                     role="radio"
                     aria-checked={active}
                     onClick={() => onSelectColorway(c.id)}
-                    className="p-3 rounded-2xl border text-left transition-all duration-150 flex items-center justify-between gap-2"
+                    className="p-3 rounded-xl border-2 border-[#111827] text-left transition-all duration-150 flex items-center justify-between gap-2 active:translate-y-[3px]"
                     style={{
-                      borderColor: active ? theme.borderStrong : 'rgba(17, 24, 39, 0.14)',
                       backgroundColor: active ? theme.surfaceTint : theme.surfaceBg,
-                      boxShadow: active ? `0 0 0 2px ${theme.border}` : undefined,
+                      boxShadow: active ? '0 4px 0 #111827' : '0 2px 0 #111827',
                     }}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className="w-5 h-5 rounded-full border border-[#111827]/25 shrink-0"
+                        className="w-5 h-5 rounded-md border-2 border-[#111827] shrink-0"
                         style={{ backgroundColor: c.swatchHex }}
                       />
                       <span
@@ -147,7 +150,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                     </div>
                     {active && (
                       <span
-                        className="w-2 h-2 rounded-full shrink-0"
+                        className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
                         style={{ backgroundColor: theme.badgeBg }}
                         aria-hidden="true"
                       />
@@ -160,25 +163,26 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
 
           {/* Right: ZINK Sticky-Back Cartridge Add-On Builder */}
           <div
-            className="lg:col-span-6 rounded-3xl border p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-colors duration-300"
+            className="lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300"
             style={{
               backgroundColor: theme.surfaceBg,
-              borderColor: theme.border,
+              boxShadow: '0 6px 0 #111827',
             }}
           >
             <div>
               <div className="flex items-center justify-between gap-4 mb-5">
                 <h3
-                  className="font-fredoka font-bold text-2xl sm:text-3xl"
+                  className="font-fredoka font-bold text-2xl sm:text-3xl tracking-tight"
                   style={{ color: theme.ink }}
                 >
                   ADD ZINK STICKY FILM
                 </h3>
                 <span
-                  className="text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-full transition-colors duration-300"
+                  className="text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-lg border-2 border-[#111827] transition-colors duration-300"
                   style={{
                     backgroundColor: theme.id === 'chalk' ? theme.badgeBg : theme.surfaceTint,
                     color: theme.id === 'chalk' ? theme.badgeText : theme.primary,
+                    boxShadow: '0 2px 0 #111827',
                   }}
                 >
                   NO INK RIBBONS
@@ -195,19 +199,17 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                       role="radio"
                       aria-checked={selected}
                       onClick={() => onSelectFilmId(pack.id)}
-                      className="w-full text-left p-4 rounded-2xl border transition-all duration-150 flex items-center justify-between gap-4"
+                      className="w-full text-left p-4 rounded-xl border-2 border-[#111827] transition-all duration-150 flex items-center justify-between gap-4 active:translate-y-[2px]"
                       style={{
-                        borderColor: selected ? theme.borderStrong : 'rgba(17, 24, 39, 0.14)',
                         backgroundColor: selected ? theme.surfaceTint : theme.surfaceBg,
-                        boxShadow: selected ? `0 0 0 2px ${theme.border}` : undefined,
+                        boxShadow: selected ? '0 4px 0 #111827' : '0 2px 0 #111827',
                       }}
                     >
                       <div className="flex items-start gap-3">
                         <div
-                          className="mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-200"
+                          className="mt-0.5 w-5 h-5 rounded-md border-2 border-[#111827] flex items-center justify-center shrink-0 transition-colors duration-200"
                           style={{
                             backgroundColor: selected ? theme.primary : 'transparent',
-                            borderColor: selected ? theme.primary : 'rgba(17, 24, 39, 0.30)',
                             color: theme.id === 'chalk' ? theme.badgeBg : theme.primaryText,
                           }}
                         >
@@ -235,8 +237,8 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
             </div>
 
             <div
-              className="mt-8 pt-6 border-t space-y-4 transition-colors duration-300"
-              style={{ borderColor: theme.border }}
+              className="mt-8 pt-6 border-t-2 space-y-4 transition-colors duration-300"
+              style={{ borderColor: '#111827' }}
             >
               <div className="flex items-center justify-between text-xs sm:text-sm font-bold" style={{ color: theme.ink }}>
                 <span>BUNDLE SUMMARY ({colorway.name.toUpperCase()} + {film.sheets} SHEETS)</span>
@@ -248,7 +250,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
               <button
                 type="button"
                 onClick={onAddBundle}
-                className="w-full tactile-btn font-bold text-sm tracking-wider py-4 rounded-full inline-flex items-center justify-center gap-2 tabular-nums"
+                className="w-full tactile-btn font-bold text-sm tracking-wider py-4 rounded-xl inline-flex items-center justify-center gap-2 tabular-nums"
               >
                 <Sparkles
                   className="w-4 h-4"

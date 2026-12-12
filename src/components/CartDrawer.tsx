@@ -66,7 +66,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 PRE-ORDER BAG
               </h2>
               <span
-                className="w-2.5 h-2.5 rounded-full"
+                className="w-2.5 h-2.5 rounded-sm border border-[#111827]"
                 style={{ backgroundColor: theme.badgeBg }}
                 aria-hidden="true"
               />
@@ -78,11 +78,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 onClose();
               }}
               aria-label="Close bag"
-              className="w-9 h-9 rounded-full border flex items-center justify-center transition-opacity duration-150 hover:opacity-75"
+              className="w-9 h-9 rounded-xl border-2 border-[#111827] flex items-center justify-center transition-all duration-150 active:translate-y-[2px]"
               style={{
-                borderColor: theme.borderStrong,
                 color: theme.ink,
                 backgroundColor: theme.surfaceBg,
+                boxShadow: '0 2px 0 #111827',
               }}
             >
               <X className="w-4 h-4" />
@@ -91,10 +91,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {confirmed ? (
             <div
-              className="mt-8 p-6 rounded-3xl border text-center shadow-sm transition-colors duration-300"
+              className="mt-8 p-6 rounded-2xl border-2 border-[#111827] text-center transition-colors duration-300"
               style={{
                 backgroundColor: theme.surfaceBg,
-                borderColor: theme.border,
+                boxShadow: '0 5px 0 #111827',
               }}
             >
               <CheckCircle2 className="w-11 h-11 mx-auto" style={{ color: theme.primary }} />
@@ -110,7 +110,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   setConfirmed(false);
                   onClose();
                 }}
-                className="mt-5 w-full tactile-btn font-bold text-xs py-3.5 rounded-full"
+                className="mt-5 w-full tactile-btn font-bold text-xs py-3.5 rounded-xl"
               >
                 KEEP EXPLORING
               </button>
@@ -129,15 +129,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {items.map((item) => (
                 <li
                   key={item.id}
-                  className="rounded-2xl border p-4 flex items-center gap-4 shadow-sm transition-colors duration-300"
+                  className="rounded-2xl border-2 border-[#111827] p-4 flex items-center gap-4 transition-colors duration-300"
                   style={{
                     backgroundColor: theme.surfaceBg,
-                    borderColor: theme.border,
+                    boxShadow: '0 4px 0 #111827',
                   }}
                 >
                   <div
-                    className="w-16 h-16 rounded-xl drafting-grid border p-1 flex items-center justify-center shrink-0"
-                    style={{ borderColor: theme.border }}
+                    className="w-16 h-16 rounded-xl drafting-grid border-2 border-[#111827] p-1 flex items-center justify-center shrink-0"
                   >
                     <img src={item.image} alt={item.name} className="w-full h-full object-contain" />
                   </div>
@@ -150,8 +149,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <div
-                        className="inline-flex items-center gap-1.5 border rounded-full px-2 py-0.5"
-                        style={{ borderColor: theme.border }}
+                        className="inline-flex items-center gap-1.5 border-2 border-[#111827] rounded-lg px-2 py-0.5"
                       >
                         <button
                           type="button"
@@ -194,8 +192,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {!confirmed && items.length > 0 && (
           <div
-            className="pt-5 mt-6 border-t space-y-4 transition-colors duration-300"
-            style={{ borderColor: theme.border }}
+            className="pt-5 mt-6 border-t-2 space-y-4 transition-colors duration-300"
+            style={{ borderColor: '#111827' }}
           >
             <div className="flex items-center justify-between text-sm font-bold" style={{ color: theme.ink }}>
               <span>TOTAL</span>
@@ -209,11 +207,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 setConfirmed(true);
                 onClear();
               }}
-              className="w-full tactile-btn font-bold text-sm py-4 rounded-full inline-flex items-center justify-center gap-2"
+              className="w-full tactile-btn font-bold text-sm py-4 rounded-xl inline-flex items-center justify-center gap-2"
             >
               {theme.id === 'chalk' && (
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
                   style={{ backgroundColor: theme.badgeBg }}
                   aria-hidden="true"
                 />
