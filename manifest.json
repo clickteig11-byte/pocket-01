@@ -1,0 +1,44 @@
+{
+  "id": "03-pocket01-camera",
+  "brand": "POCKET 01 \u2014 Instant-Print Camera",
+  "headline": "SNAP. PRINT. STICK.",
+  "palette": {
+    "chalk_white": "#F8F9FA",
+    "cobalt_blue": "#2563EB",
+    "marigold_yellow": "#FFB800",
+    "ink_slate": "#111827"
+  },
+  "fonts": {
+    "display": "Fredoka",
+    "mono": "Space Mono"
+  },
+  "prompt_file": "03-pocket01-camera/ANTIGRAVITY_PROMPT.md",
+  "reference_image": "03-pocket01-camera/public/assets/hero-keyframe-ref.jpg",
+  "assets": [
+    {
+      "filename": "hero-keyframe-ref.jpg",
+      "type": "included_reference",
+      "desc": "Approved 16:9 hero mockup showing the centered cobalt-blue SNAP. PRINT. STICK. text behind the marigold-yellow POCKET 01 camera with curling photo strip and floating instant stickers."
+    },
+    {
+      "filename": "camera-body.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Chunky, tactile marigold-yellow (#FFB800) and matte white handheld instant-print digital camera with cobalt-blue (#2563EB) dials, blue D-pad, optical viewfinder, and 'POCKET 01' embossed badge, angled dynamically in 3D with an empty top print slot, isolated on a pure transparent background with no photo strip and no text behind it."
+    },
+    {
+      "filename": "photo-strip-curling.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Glossy three-frame vertical mini instant photo strip with white borders showing sunny candid photos of friends, skateboarding, and summer street art, gently curling in 3D studio lighting, isolated on a pure transparent background with no camera."
+    },
+    {
+      "filename": "sticker-polaroid-dog.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Square glossy mini instant photo sticker with white border and slight corner peel showing a happy Jack Russell terrier dog on sunny grass, isolated on a pure transparent background."
+    },
+    {
+      "filename": "sticker-polaroid-friends.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Square glossy mini instant photo sticker with white border and slight corner peel showing two smiling friends taking a sunny street selfie, isolated on a pure transparent background."
+    }
+  ]
+}

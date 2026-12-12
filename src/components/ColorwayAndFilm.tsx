@@ -1,0 +1,265 @@
+import React from 'react';
+import { Check, Sparkles } from 'lucide-react';
+import {
+  CAMERA_COLORWAYS,
+  CameraColorwayId,
+  ColorwayTheme,
+  FILM_PACKS,
+} from '../data/pocketData';
+
+interface ColorwayAndFilmProps {
+  theme: ColorwayTheme;
+  activeColorway: CameraColorwayId;
+  onSelectColorway: (id: CameraColorwayId) => void;
+  selectedFilmId: string;
+  onSelectFilmId: (id: string) => void;
+  onAddBundle: () => void;
+}
+
+export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
+  theme,
+  activeColorway,
+  onSelectColorway,
+  selectedFilmId,
+  onSelectFilmId,
+  onAddBundle,
+}) => {
+  const colorway = CAMERA_COLORWAYS.find((c) => c.id === activeColorway) ?? CAMERA_COLORWAYS[0];
+  const film = FILM_PACKS.find((f) => f.id === selectedFilmId) ?? FILM_PACKS[0];
+  const bundleTotal = colorway.price + film.price;
+
+  return (
+    <section
+      id="film"
+      className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 border-b scroll-mt-16 transition-colors duration-300"
+      style={{
+        backgroundColor: theme.canvasBg,
+        borderColor: theme.border,
+      }}
+    >
+      <div className="max-w-[1380px] mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <h2
+              className="font-fredoka font-bold text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.96] transition-colors duration-300"
+              style={{ color: theme.headline }}
+            >
+              PICK YOUR SHELL &amp; ZINK PAPER
+            </h2>
+            <p
+              className="mt-3 text-xs sm:text-sm max-w-[56ch] leading-relaxed"
+              style={{ color: theme.inkMuted }}
+            >
+              Every POCKET 01 includes a braided USB-C cable, silicone wrist strap, and 10 sticky-back sheets out of the box.
+            </p>
+          </div>
+          <div
+            className="inline-flex items-center gap-2 text-xs font-bold tracking-wider tabular-nums transition-colors duration-300"
+            style={{ color: theme.primary }}
+          >
+            <span
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ backgroundColor: theme.badgeBg }}
+              aria-hidden="true"
+            />
+            <span>BATCH 02 // SHIPS WITH ZERO-INK THERMAL CARTRIDGES</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left: Interactive Colorway Preview */}
+          <div
+            className="lg:col-span-6 rounded-3xl border p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-colors duration-300"
+            style={{
+              backgroundColor: theme.surfaceBg,
+              borderColor: theme.border,
+            }}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <span
+                  className="inline-block text-[11px] font-bold tracking-wider px-3 py-1 rounded-full"
+                  style={{
+                    backgroundColor: theme.badgeBg,
+                    color: theme.badgeText,
+                  }}
+                >
+                  {colorway.badge}
+                </span>
+                <h3
+                  className="mt-3 font-fredoka font-bold text-3xl transition-colors duration-300"
+                  style={{ color: theme.ink }}
+                >
+                  {colorway.name}
+                </h3>
+                <p className="mt-1 text-xs" style={{ color: theme.inkMuted }}>
+                  {colorway.subtitle}
+                </p>
+              </div>
+              <div
+                className="text-right font-bold text-xl tabular-nums transition-colors duration-300"
+                style={{ color: theme.primary }}
+              >
+                ${colorway.price}
+              </div>
+            </div>
+
+            <div
+              className="my-6 aspect-[4/3] drafting-grid rounded-2xl border flex items-center justify-center p-6 transition-colors duration-300"
+              style={{ borderColor: theme.border }}
+            >
+              <img
+                src={colorway.image}
+                alt={`POCKET 01 ${colorway.name} colorway`}
+                className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
+                style={{ filter: 'drop-shadow(0 22px 26px rgba(17, 24, 39, 0.22))' }}
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Select camera edition">
+              {CAMERA_COLORWAYS.map((c) => {
+                const active = c.id === activeColorway;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => onSelectColorway(c.id)}
+                    className="p-3 rounded-2xl border text-left transition-all duration-150 flex items-center justify-between gap-2"
+                    style={{
+                      borderColor: active ? theme.borderStrong : 'rgba(17, 24, 39, 0.14)',
+                      backgroundColor: active ? theme.surfaceTint : theme.surfaceBg,
+                      boxShadow: active ? `0 0 0 2px ${theme.border}` : undefined,
+                    }}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-5 h-5 rounded-full border border-[#111827]/25 shrink-0"
+                        style={{ backgroundColor: c.swatchHex }}
+                      />
+                      <span
+                        className="text-[11px] font-bold leading-tight truncate"
+                        style={{ color: theme.ink }}
+                      >
+                        {c.name.split(' ')[0]}
+                      </span>
+                    </div>
+                    {active && (
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: theme.badgeBg }}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: ZINK Sticky-Back Cartridge Add-On Builder */}
+          <div
+            className="lg:col-span-6 rounded-3xl border p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-colors duration-300"
+            style={{
+              backgroundColor: theme.surfaceBg,
+              borderColor: theme.border,
+            }}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <h3
+                  className="font-fredoka font-bold text-2xl sm:text-3xl"
+                  style={{ color: theme.ink }}
+                >
+                  ADD ZINK STICKY FILM
+                </h3>
+                <span
+                  className="text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-full transition-colors duration-300"
+                  style={{
+                    backgroundColor: theme.id === 'chalk' ? theme.badgeBg : theme.surfaceTint,
+                    color: theme.id === 'chalk' ? theme.badgeText : theme.primary,
+                  }}
+                >
+                  NO INK RIBBONS
+                </span>
+              </div>
+
+              <div className="space-y-3" role="radiogroup" aria-label="Select ZINK paper add-on">
+                {FILM_PACKS.map((pack) => {
+                  const selected = pack.id === selectedFilmId;
+                  return (
+                    <button
+                      key={pack.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => onSelectFilmId(pack.id)}
+                      className="w-full text-left p-4 rounded-2xl border transition-all duration-150 flex items-center justify-between gap-4"
+                      style={{
+                        borderColor: selected ? theme.borderStrong : 'rgba(17, 24, 39, 0.14)',
+                        backgroundColor: selected ? theme.surfaceTint : theme.surfaceBg,
+                        boxShadow: selected ? `0 0 0 2px ${theme.border}` : undefined,
+                      }}
+                    >
+                      <div className="flex items-start gap-3">
+                        <div
+                          className="mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-200"
+                          style={{
+                            backgroundColor: selected ? theme.primary : 'transparent',
+                            borderColor: selected ? theme.primary : 'rgba(17, 24, 39, 0.30)',
+                            color: theme.id === 'chalk' ? theme.badgeBg : theme.primaryText,
+                          }}
+                        >
+                          {selected && <Check className="w-3 h-3 stroke-[3]" />}
+                        </div>
+                        <div>
+                          <div className="text-xs sm:text-sm font-bold" style={{ color: theme.ink }}>
+                            {pack.name} ({pack.sheets} Sheets)
+                          </div>
+                          <div className="mt-0.5 text-[11px]" style={{ color: theme.inkMuted }}>
+                            {pack.note}
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        className="text-xs sm:text-sm font-bold tabular-nums shrink-0"
+                        style={{ color: theme.primary }}
+                      >
+                        {pack.price === 0 ? 'INCLUDED' : `+$${pack.price}`}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div
+              className="mt-8 pt-6 border-t space-y-4 transition-colors duration-300"
+              style={{ borderColor: theme.border }}
+            >
+              <div className="flex items-center justify-between text-xs sm:text-sm font-bold" style={{ color: theme.ink }}>
+                <span>BUNDLE SUMMARY ({colorway.name.toUpperCase()} + {film.sheets} SHEETS)</span>
+                <span className="text-lg tabular-nums" style={{ color: theme.primary }}>
+                  ${bundleTotal}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={onAddBundle}
+                className="w-full tactile-btn font-bold text-sm tracking-wider py-4 rounded-full inline-flex items-center justify-center gap-2 tabular-nums"
+              >
+                <Sparkles
+                  className="w-4 h-4"
+                  style={{ color: theme.id === 'chalk' ? theme.badgeBg : theme.ctaText }}
+                />
+                <span>PRE-ORDER BUNDLE — ${bundleTotal}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
