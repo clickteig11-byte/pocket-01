@@ -72,75 +72,127 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
             </div>
           </div>
 
-          {/* Right: Live Viewfinder Sticker Dial Preview */}
-          <div
-            className="lg:col-span-5 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 transition-colors duration-300"
-            style={{
-              backgroundColor: theme.surfaceBg,
-              boxShadow: '0 6px 0 #111827',
-            }}
-          >
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <h3 className="font-fredoka font-bold text-2xl tracking-tight" style={{ color: theme.ink }}>
-                4-STOCK FILM DIAL
-              </h3>
-              <span
-                className="text-[11px] font-bold px-2.5 py-1 rounded-lg border-2 border-[#111827]"
-                style={{
-                  backgroundColor: theme.badgeBg,
-                  color: theme.badgeText,
-                }}
-              >
-                TAP TO PREVIEW
-              </span>
-            </div>
-
+          {/* Right: Live Viewfinder Sticker Dial Preview + In The Box */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
             <div
-              className="drafting-grid rounded-xl border-2 border-[#111827] p-4 sm:p-6 flex items-center justify-center gap-3 sm:gap-4 transition-colors duration-300"
+              className="rounded-2xl border-2 border-[#111827] p-6 sm:p-7 transition-colors duration-300"
+              style={{
+                backgroundColor: theme.surfaceBg,
+                boxShadow: '0 6px 0 #111827',
+              }}
             >
-              <img
-                src="/assets/sticker-polaroid-dog.png"
-                alt="Dog sticker preview with active film stock filter"
-                className="w-28 sm:w-40 h-auto object-contain -rotate-6 transition-all duration-200"
-                style={{
-                  filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
-                }}
-              />
-              <img
-                src="/assets/sticker-polaroid-friends.png"
-                alt="Friends sticker preview with active film stock filter"
-                className="w-28 sm:w-40 h-auto object-contain rotate-6 transition-all duration-200"
-                style={{
-                  filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
-                }}
-              />
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <h3 className="font-fredoka font-bold text-2xl tracking-tight" style={{ color: theme.ink }}>
+                  4-STOCK FILM DIAL
+                </h3>
+                <span
+                  className="text-[11px] font-bold px-2.5 py-1 rounded-lg border-2 border-[#111827]"
+                  style={{
+                    backgroundColor: theme.badgeBg,
+                    color: theme.badgeText,
+                  }}
+                >
+                  TAP TO PREVIEW
+                </span>
+              </div>
+
+              <div
+                className="drafting-grid rounded-xl border-2 border-[#111827] p-4 sm:p-5 flex flex-col items-center gap-3 transition-colors duration-300"
+              >
+                <div className="flex items-center justify-center gap-3 sm:gap-4 w-full">
+                  <img
+                    src="/assets/sticker-polaroid-dog.png"
+                    alt="Dog sticker preview with active film stock filter"
+                    className="w-28 sm:w-36 h-auto object-contain -rotate-6 transition-all duration-200"
+                    style={{
+                      filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
+                    }}
+                  />
+                  <img
+                    src="/assets/sticker-polaroid-friends.png"
+                    alt="Friends sticker preview with active film stock filter"
+                    className="w-28 sm:w-36 h-auto object-contain rotate-6 transition-all duration-200"
+                    style={{
+                      filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
+                    }}
+                  />
+                </div>
+                <div
+                  className="w-full rounded-lg border-2 border-[#111827] px-3 py-1.5 text-[10px] font-bold tracking-wider text-center transition-colors duration-300"
+                  style={{
+                    backgroundColor: theme.surfaceBg,
+                    color: theme.primary,
+                  }}
+                >
+                  {activeFilter.profile}
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                {FILM_FILTERS.map((f) => {
+                  const active = f.id === filterId;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setFilterId(f.id)}
+                      className="tactile-keycap py-2.5 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2"
+                      style={{
+                        backgroundColor: active ? theme.primary : theme.canvasBg,
+                        color: active ? theme.primaryText : theme.ink,
+                      }}
+                    >
+                      {active && (
+                        <span
+                          className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
+                          style={{ backgroundColor: theme.badgeBg }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{f.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              {FILM_FILTERS.map((f) => {
-                const active = f.id === filterId;
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setFilterId(f.id)}
-                    className="tactile-keycap py-3 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2"
-                    style={{
-                      backgroundColor: active ? theme.primary : theme.canvasBg,
-                      color: active ? theme.primaryText : theme.ink,
-                    }}
+            {/* In The Box Hardware Kit Card */}
+            <div
+              className="rounded-2xl border-2 border-[#111827] p-5 sm:p-6 transition-colors duration-300"
+              style={{
+                backgroundColor: theme.surfaceBg,
+                boxShadow: '0 6px 0 #111827',
+              }}
+            >
+              <div className="flex items-center justify-between gap-2 mb-3.5">
+                <span className="font-fredoka font-bold text-lg tracking-tight" style={{ color: theme.ink }}>
+                  IN THE BOX // $149 KIT
+                </span>
+                <span className="text-[10px] font-bold tracking-wider" style={{ color: theme.primary }}>
+                  READY TO SHOOT
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                {[
+                  { item: 'POCKET 01 BODY', spec: '185g Polycarbonate' },
+                  { item: '10× ZINK SHEETS', spec: 'Starter Cartridge' },
+                  { item: 'BRAIDED USB-C', spec: '1.2m Fast Charge' },
+                  { item: 'WRIST STRAP', spec: 'Matte Silicone' },
+                ].map((box) => (
+                  <div
+                    key={box.item}
+                    className="rounded-xl border-2 border-[#111827] px-3 py-2.5 transition-colors duration-300"
+                    style={{ backgroundColor: theme.canvasBg }}
                   >
-                    {active && (
-                      <span
-                        className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
-                        style={{ backgroundColor: theme.badgeBg }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{f.label}</span>
-                  </button>
-                );
-              })}
+                    <div className="text-[11px] font-bold" style={{ color: theme.ink }}>
+                      {box.item}
+                    </div>
+                    <div className="text-[10px] mt-0.5" style={{ color: theme.inkMuted }}>
+                      {box.spec}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -254,8 +254,8 @@ export const CAMERA_SPECS: CameraSpecRow[] = [
 ];
 
 export const FILM_FILTERS = [
-  { id: 'vivid', label: 'VIVID POP', css: 'saturate(1.25) contrast(1.06)' },
-  { id: 'sunny', label: 'GOLDEN FILM', css: 'sepia(0.18) saturate(1.15) brightness(1.03)' },
-  { id: 'cool', label: 'COBALT COOL', css: 'hue-rotate(-8deg) saturate(1.1) contrast(1.08)' },
-  { id: 'mono', label: 'CHALK MONO', css: 'grayscale(1) contrast(1.18)' },
+  { id: 'vivid', label: 'VIVID POP', css: 'saturate(1.25) contrast(1.06)', profile: 'STOCK 01 // +25% SATURATION • CRISP PUNCH' },
+  { id: 'sunny', label: 'GOLDEN FILM', css: 'sepia(0.18) saturate(1.15) brightness(1.03)', profile: 'STOCK 02 // WARM TUNGSTEN • +15% CHROMA' },
+  { id: 'cool', label: 'COBALT COOL', css: 'hue-rotate(-8deg) saturate(1.1) contrast(1.08)', profile: 'STOCK 03 // COOL DAYLIGHT • +8% CONTRAST' },
+  { id: 'mono', label: 'CHALK MONO', css: 'grayscale(1) contrast(1.18)', profile: 'STOCK 04 // SILVER B&W • +18% CONTRAST' },
 ];

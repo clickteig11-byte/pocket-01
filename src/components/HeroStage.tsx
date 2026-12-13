@@ -110,7 +110,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
     <section
       id="top"
       ref={sectionRef}
-      className="relative h-[220vh] w-full border-b transition-colors duration-300"
+      className="relative h-[165vh] w-full border-b transition-colors duration-300"
       style={{
         backgroundColor: theme.canvasBg,
         borderColor: theme.border,
@@ -261,16 +261,24 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                     aria-label={c.name}
                     title={c.name}
                     onClick={() => onSelectColorway(c.id)}
-                    className={`w-7 h-7 rounded-lg border-2 border-[#111827] transition-all duration-150 active:translate-y-[2px] focus-visible:outline-2 focus-visible:outline-[#111827] focus-visible:outline-offset-2 ${
+                    className={`relative w-7 h-7 rounded-lg border-2 border-[#111827] flex items-center justify-center transition-all duration-150 active:translate-y-[2px] focus-visible:outline-2 focus-visible:outline-[#111827] focus-visible:outline-offset-2 ${
                       active ? '-translate-y-0.5' : 'hover:-translate-y-0.5 opacity-85 hover:opacity-100'
                     }`}
                     style={{
                       backgroundColor: c.swatchHex,
-                      boxShadow: active
-                        ? `0 3px 0 #111827, 0 0 0 2px ${theme.surfaceBg}, 0 0 0 4px #111827`
-                        : '0 2px 0 #111827',
+                      boxShadow: active ? '0 3px 0 #111827' : '0 2px 0 #111827',
                     }}
-                  />
+                  >
+                    {active && (
+                      <span
+                        className="w-2.5 h-2.5 rounded-sm border border-[#111827]"
+                        style={{
+                          backgroundColor: c.id === 'chalk' ? '#111827' : '#FFFFFF',
+                        }}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
                 );
               })}
             </div>

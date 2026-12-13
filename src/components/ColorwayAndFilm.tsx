@@ -234,10 +234,53 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                   );
                 })}
               </div>
+              {/* ZINK Thermal Layer & Peel-Back Spec Strip */}
+              <div
+                className="mt-5 rounded-xl border-2 border-[#111827] p-3.5 drafting-grid transition-colors duration-300"
+              >
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="text-[10px] font-bold tracking-wider" style={{ color: theme.ink }}>
+                    ZINK® CRYSTAL STACK // ZERO INK
+                  </span>
+                  <span
+                    className="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md border border-[#111827]"
+                    style={{ backgroundColor: theme.badgeBg, color: theme.badgeText }}
+                  >
+                    2×3&quot; PEEL-BACK
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { code: 'Y / M / C', label: 'DYE CRYSTALS', dot: '#FFB800' },
+                    { code: '313×400', label: 'THERMAL DPI', dot: '#2563EB' },
+                    { code: '100%', label: 'WATERPROOF', dot: '#111827' },
+                  ].map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="rounded-lg border-2 border-[#111827] px-2.5 py-2 transition-colors duration-300"
+                      style={{ backgroundColor: theme.surfaceBg }}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className="w-2 h-2 rounded-sm border border-[#111827] shrink-0"
+                          style={{ backgroundColor: spec.dot }}
+                          aria-hidden="true"
+                        />
+                        <span className="text-[11px] font-bold tabular-nums" style={{ color: theme.ink }}>
+                          {spec.code}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-[9px] font-bold tracking-wider" style={{ color: theme.inkMuted }}>
+                        {spec.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div
-              className="mt-8 pt-6 border-t-2 space-y-4 transition-colors duration-300"
+              className="mt-6 pt-5 border-t-2 space-y-4 transition-colors duration-300"
               style={{ borderColor: '#111827' }}
             >
               <div className="flex items-center justify-between gap-4 text-xs sm:text-sm font-bold" style={{ color: theme.ink }}>
