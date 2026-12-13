@@ -76,6 +76,28 @@ body {
   box-shadow: 0 2px 0 #111827;
 }
 
+.tactile-keycap {
+  border: 2px solid #111827;
+  box-shadow: 0 4px 0 #111827;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 200ms ease;
+}
+
+.tactile-keycap:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #111827;
+}
+
+.tactile-keycap:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #111827;
+}
+
+.tactile-btn:focus-visible,
+.tactile-keycap:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
 @keyframes shutterFlash {
   0% {
     opacity: 0.9;

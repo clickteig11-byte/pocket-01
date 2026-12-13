@@ -231,11 +231,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               onClick={handleTestShutter}
               onMouseEnter={() => setShutterHover(true)}
               onMouseLeave={() => setShutterHover(false)}
-              className="inline-flex items-center gap-2 font-bold text-xs tracking-wider px-4 py-2.5 rounded-xl border-2 border-[#111827] active:translate-y-[3px] transition-all duration-150"
+              className="tactile-keycap inline-flex items-center gap-2 font-bold text-xs tracking-wider px-4 py-2.5 rounded-xl"
               style={{
                 backgroundColor: shutterHover ? theme.shutterHoverBg : theme.shutterBg,
                 color: theme.shutterText,
-                boxShadow: '0 4px 0 #111827',
               }}
             >
               <Camera className="w-4 h-4" />
@@ -245,7 +244,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             <div
               role="radiogroup"
               aria-label="Camera edition colorway"
-              className="inline-flex items-center gap-2 rounded-xl px-2.5 py-2 border-2 border-[#111827] transition-colors duration-300"
+              className="inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 border-2 border-[#111827] transition-colors duration-300"
               style={{
                 backgroundColor: theme.surfaceBg,
                 boxShadow: '0 4px 0 #111827',
@@ -262,7 +261,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                     aria-label={c.name}
                     title={c.name}
                     onClick={() => onSelectColorway(c.id)}
-                    className={`w-7 h-7 rounded-lg border-2 border-[#111827] transition-all duration-150 active:translate-y-[2px] ${
+                    className={`w-7 h-7 rounded-lg border-2 border-[#111827] transition-all duration-150 active:translate-y-[2px] focus-visible:outline-2 focus-visible:outline-[#111827] focus-visible:outline-offset-2 ${
                       active ? '-translate-y-0.5' : 'hover:-translate-y-0.5 opacity-85 hover:opacity-100'
                     }`}
                     style={{

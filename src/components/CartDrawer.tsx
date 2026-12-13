@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Plus, Minus, Trash2, CheckCircle2 } from 'lucide-react';
 import { ColorwayTheme } from '../data/pocketData';
 
@@ -32,6 +32,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 }) => {
   const [confirmed, setConfirmed] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setConfirmed(false);
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const total = items.reduce((s, i) => s + i.price * i.qty, 0);
@@ -45,18 +57,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md h-full border-l flex flex-col justify-between p-6 overflow-y-auto transition-colors duration-300"
+        className="w-full max-w-md h-full border-l-2 border-[#111827] flex flex-col justify-between p-6 overflow-y-auto transition-colors duration-300"
         style={{
           backgroundColor: theme.canvasBg,
-          borderColor: theme.border,
           color: theme.ink,
         }}
         onClick={(e) => e.stopPropagation()}
       >
         <div>
           <div
-            className="flex items-center justify-between gap-4 pb-4 border-b transition-colors duration-300"
-            style={{ borderColor: theme.border }}
+            className="flex items-center justify-between gap-4 pb-4 border-b-2 border-[#111827] transition-colors duration-300"
           >
             <div className="inline-flex items-center gap-2.5">
               <h2

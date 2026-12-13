@@ -45,7 +45,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
               {CAMERA_SPECS.map((row, idx) => (
                 <div
                   key={row.label}
-                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors duration-300"
+                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 transition-colors duration-300"
                   style={{
                     borderBottom: idx < CAMERA_SPECS.length - 1 ? '2px solid #111827' : 'none',
                   }}
@@ -89,7 +89,6 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
                 style={{
                   backgroundColor: theme.badgeBg,
                   color: theme.badgeText,
-                  boxShadow: '0 2px 0 #111827',
                 }}
               >
                 TAP TO PREVIEW
@@ -97,12 +96,12 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
             </div>
 
             <div
-              className="drafting-grid rounded-xl border-2 border-[#111827] p-6 flex items-center justify-center gap-4 transition-colors duration-300"
+              className="drafting-grid rounded-xl border-2 border-[#111827] p-4 sm:p-6 flex items-center justify-center gap-3 sm:gap-4 transition-colors duration-300"
             >
               <img
                 src="/assets/sticker-polaroid-dog.png"
                 alt="Dog sticker preview with active film stock filter"
-                className="w-36 sm:w-44 h-auto object-contain -rotate-6 transition-all duration-200"
+                className="w-28 sm:w-40 h-auto object-contain -rotate-6 transition-all duration-200"
                 style={{
                   filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
                 }}
@@ -110,7 +109,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
               <img
                 src="/assets/sticker-polaroid-friends.png"
                 alt="Friends sticker preview with active film stock filter"
-                className="w-36 sm:w-44 h-auto object-contain rotate-6 transition-all duration-200"
+                className="w-28 sm:w-40 h-auto object-contain rotate-6 transition-all duration-200"
                 style={{
                   filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
                 }}
@@ -125,11 +124,10 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
                     key={f.id}
                     type="button"
                     onClick={() => setFilterId(f.id)}
-                    className="py-3 px-3 rounded-xl border-2 border-[#111827] text-xs font-bold inline-flex items-center justify-center gap-2 transition-all duration-150 active:translate-y-[3px]"
+                    className="tactile-keycap py-3 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2"
                     style={{
                       backgroundColor: active ? theme.primary : theme.canvasBg,
                       color: active ? theme.primaryText : theme.ink,
-                      boxShadow: active ? '0 4px 0 #111827' : '0 2px 0 #111827',
                     }}
                   >
                     {active && (
@@ -149,7 +147,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
       </section>
 
       <footer
-        className="py-10 px-5 sm:px-8 lg:px-12 text-xs transition-colors duration-300"
+        className="py-10 px-5 sm:px-8 lg:px-12 text-xs border-t-2 border-[#111827] transition-colors duration-300"
         style={{
           backgroundColor: theme.footerBg,
           color: theme.footerText,

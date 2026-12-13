@@ -240,9 +240,9 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
               className="mt-8 pt-6 border-t-2 space-y-4 transition-colors duration-300"
               style={{ borderColor: '#111827' }}
             >
-              <div className="flex items-center justify-between text-xs sm:text-sm font-bold" style={{ color: theme.ink }}>
+              <div className="flex items-center justify-between gap-4 text-xs sm:text-sm font-bold" style={{ color: theme.ink }}>
                 <span>BUNDLE SUMMARY ({colorway.name.toUpperCase()} + {film.sheets} SHEETS)</span>
-                <span className="text-lg tabular-nums" style={{ color: theme.primary }}>
+                <span className="text-lg tabular-nums shrink-0" style={{ color: theme.primary }}>
                   ${bundleTotal}
                 </span>
               </div>
