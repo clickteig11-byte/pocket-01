@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { ColorwayTheme } from '../data/pocketData';
 
@@ -10,12 +10,31 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, onOpenCart }) => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const hero = document.getElementById('top');
+      const threshold = hero ? Math.max(200, hero.offsetHeight - window.innerHeight * 0.85) : window.innerHeight * 0.85;
+      setScrolled(window.scrollY > threshold);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
   return (
     <header
-      className="fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b-2 transition-colors duration-300"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled ? 'backdrop-blur-md border-b-2' : 'border-b-0'
+      }`}
       style={{
-        backgroundColor: theme.navBg,
-        borderColor: '#111827',
+        backgroundColor: scrolled ? theme.navBg : 'transparent',
+        borderColor: scrolled ? '#111827' : 'transparent',
       }}
     >
       <nav

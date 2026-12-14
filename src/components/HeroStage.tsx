@@ -20,6 +20,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
   onPreOrder,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
   const cameraWrapRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const dogRef = useRef<HTMLDivElement>(null);
@@ -33,7 +34,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
   const handleTestShutter = () => {
     setFlashKey((k) => k + 1);
-    const next = shutterBoostRef.current >= 0.95 ? 0.28 : Math.min(1, shutterBoostRef.current + 0.36);
+    const next = shutterBoostRef.current >= 0.95 ? 0.34 : Math.min(1, shutterBoostRef.current + 0.42);
     shutterBoostRef.current = next;
   };
 
@@ -66,32 +67,49 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         curScroll += (raw - curScroll) * 0.14;
       }
 
-      const targetPrint = Math.min(1, curScroll * 0.9 + shutterBoostRef.current);
+      const targetPrint = Math.min(1, curScroll * 0.95 + shutterBoostRef.current);
       curPrint += (targetPrint - curPrint) * 0.12;
 
-      // Camera 3D mouse tilt (photo strip lives inside this container so it stays locked to the slot)
+      // Giant background Fredoka typography subtle depth separation
+      if (headlineRef.current) {
+        const hY = curScroll * 26 - curMY * 6;
+        const hX = -curMX * 8;
+        const hScale = 1 - curScroll * 0.035;
+        headlineRef.current.style.transform = `translate3d(${hX.toFixed(2)}px, ${hY.toFixed(2)}px, 0) scale(${hScale.toFixed(4)})`;
+      }
+
+      // Camera 3D mouse + organic scroll tilt (photo strip lives inside this container so it stays locked to the slot)
       if (cameraWrapRef.current) {
-        const rx = -curMY * 6.5;
-        const ry = curMX * 8.5;
-        const ty = -curScroll * 10 + curMY * 10;
-        cameraWrapRef.current.style.transform = `perspective(1100px) translate3d(${(curMX * 12).toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        const rx = -curMY * 6.5 + curScroll * 4.5;
+        const ry = curMX * 8.5 - curScroll * 3.5;
+        const rz = -curScroll * 5.2 + curMX * 1.4;
+        const ty = -curScroll * 18 + curMY * 10;
+        const sc = 1 + curScroll * 0.038;
+        cameraWrapRef.current.style.transform = `perspective(1100px) translate3d(${(curMX * 12).toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       }
 
-      // Printing Photo Strip slides smoothly upward along the slot's +21.4 deg print axis
-      // At print=0: translateY(25%) keeps all 3 frames visible with bottom lip seated inside slot;
-      // At print=1: translateY(3%) finishes sliding the bottom border out while staying below the navbar.
+      // Printing Photo Strip slides dramatically upward along the slot's +21.4 deg print axis
       if (stripRef.current) {
-        const translateYPercent = 25 - curPrint * 22;
-        const microTilt = -5.2 + curPrint * 1.4;
-        stripRef.current.style.transform = `translate3d(0, ${translateYPercent.toFixed(2)}%, 0) rotate(${microTilt.toFixed(2)}deg)`;
+        const translateYPercent = 30 - curPrint * 42;
+        const microTilt = -6.2 + curPrint * 3.8;
+        const stripScale = 0.96 + curPrint * 0.06;
+        stripRef.current.style.transform = `translate3d(0, ${translateYPercent.toFixed(2)}%, 0) rotate(${microTilt.toFixed(2)}deg) scale(${stripScale.toFixed(3)})`;
       }
 
-      // Flanking instant photo stickers drifting at independent parallax speeds
+      // Flanking instant photo stickers drifting & tilting playfully with organic parallax
       if (dogRef.current) {
-        dogRef.current.style.transform = `translate3d(${(-curMX * 18).toFixed(2)}px, ${(-curScroll * 42 - curMY * 14).toFixed(2)}px, 0) rotate(-14deg)`;
+        const dogX = -curMX * 20 - curScroll * 28;
+        const dogY = -curScroll * 92 - curMY * 14;
+        const dogRot = -14 - curScroll * 8.5 + curMX * 2;
+        const dogScale = 1 + curScroll * 0.06;
+        dogRef.current.style.transform = `translate3d(${dogX.toFixed(2)}px, ${dogY.toFixed(2)}px, 0) rotate(${dogRot.toFixed(2)}deg) scale(${dogScale.toFixed(3)})`;
       }
       if (friendsRef.current) {
-        friendsRef.current.style.transform = `translate3d(${(curMX * 22).toFixed(2)}px, ${(-curScroll * 58 + curMY * 16).toFixed(2)}px, 0) rotate(12deg)`;
+        const frX = curMX * 24 + curScroll * 30;
+        const frY = -curScroll * 118 + curMY * 16;
+        const frRot = 12 + curScroll * 9.5 + curMX * 2;
+        const frScale = 1 + curScroll * 0.07;
+        friendsRef.current.style.transform = `translate3d(${frX.toFixed(2)}px, ${frY.toFixed(2)}px, 0) rotate(${frRot.toFixed(2)}deg) scale(${frScale.toFixed(3)})`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -137,7 +155,8 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         <div className="relative flex-1 flex items-center justify-center">
           {/* Layer 2: Giant Centered Background Fredoka Headline (z-10) */}
           <h1
-            className="relative z-10 font-fredoka font-bold uppercase text-[clamp(4.8rem,21vw,5.8rem)] sm:text-[clamp(5.4rem,min(12.2vw,22vh),11.4rem)] leading-[0.87] tracking-[-0.015em] text-center select-none transition-colors duration-300"
+            ref={headlineRef}
+            className="relative z-10 font-fredoka font-bold uppercase text-[clamp(4.8rem,23vw,7rem)] sm:text-[clamp(5.2rem,13.8vw,13rem)] leading-[0.85] tracking-[-0.02em] text-center select-none transition-colors duration-300 will-change-transform"
             style={{ color: theme.headline }}
           >
             <span className="block">SNAP.</span>
@@ -169,7 +188,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                     left: '46.5%',
                     bottom: '63.8%',
                     width: '37.4%',
-                    height: '92%',
+                    height: '108%',
                     transformOrigin: '50% 100%',
                     transform: 'rotate(21.4deg)',
                   }}
@@ -177,7 +196,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                   <div
                     ref={stripRef}
                     className="w-full origin-bottom will-change-transform"
-                    style={{ transform: 'translate3d(0, 25%, 0) rotate(-5.2deg)' }}
+                    style={{ transform: 'translate3d(0, 30%, 0) rotate(-6.2deg) scale(0.96)' }}
                   >
                     <img
                       src="/assets/photo-strip-curling.png"

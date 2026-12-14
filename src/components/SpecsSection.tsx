@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CAMERA_SPECS, ColorwayTheme, FILM_FILTERS } from '../data/pocketData';
 
 interface SpecsSectionProps {
@@ -7,12 +7,66 @@ interface SpecsSectionProps {
 
 export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
   const [filterId, setFilterId] = useState(FILM_FILTERS[0].id);
+  const [visible, setVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const dialCardRef = useRef<HTMLDivElement>(null);
+  const dogStickerRef = useRef<HTMLImageElement>(null);
+  const friendsStickerRef = useRef<HTMLImageElement>(null);
+
   const activeFilter = FILM_FILTERS.find((f) => f.id === filterId) ?? FILM_FILTERS[0];
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setVisible(true);
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.12 }
+    );
+    obs.observe(el);
+
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const progress = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.45)) / vh));
+
+        if (dialCardRef.current) {
+          dialCardRef.current.style.transform = `translate3d(0, ${(progress * -16).toFixed(2)}px, 0) rotate(${(progress * 0.85).toFixed(2)}deg)`;
+        }
+        if (dogStickerRef.current) {
+          dogStickerRef.current.style.transform = `translate3d(${(progress * -8).toFixed(2)}px, ${(progress * -10).toFixed(2)}px, 0) rotate(${(-6 - progress * 6).toFixed(2)}deg)`;
+        }
+        if (friendsStickerRef.current) {
+          friendsStickerRef.current.style.transform = `translate3d(${(progress * 8).toFixed(2)}px, ${(progress * 10).toFixed(2)}px, 0) rotate(${(6 + progress * 6).toFixed(2)}deg)`;
+        }
+      });
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <>
       <section
         id="specs"
+        ref={sectionRef}
         className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 border-b scroll-mt-16 transition-colors duration-300"
         style={{
           backgroundColor: theme.canvasBg,
@@ -21,9 +75,13 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
       >
         <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left: Hardware Blueprint Specs */}
-          <div className="lg:col-span-7">
+          <div
+            className={`lg:col-span-7 transition-all duration-700 ease-out ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+          >
             <h2
-              className="font-fredoka font-bold text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.94] tracking-tight transition-colors duration-300"
+              className="font-fredoka font-bold text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.92] tracking-tight transition-colors duration-300"
               style={{ color: theme.headline }}
             >
               POCKET HARDWARE BLUEPRINT
@@ -73,9 +131,14 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
           </div>
 
           {/* Right: Live Viewfinder Sticker Dial Preview + In The Box */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div
+            className={`lg:col-span-5 flex flex-col gap-6 transition-all duration-700 delay-100 ease-out ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+          >
             <div
-              className="rounded-2xl border-2 border-[#111827] p-6 sm:p-7 transition-colors duration-300"
+              ref={dialCardRef}
+              className="rounded-2xl border-2 border-[#111827] p-6 sm:p-7 transition-colors duration-300 will-change-transform"
               style={{
                 backgroundColor: theme.surfaceBg,
                 boxShadow: '0 6px 0 #111827',
@@ -97,21 +160,23 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
               </div>
 
               <div
-                className="drafting-grid rounded-xl border-2 border-[#111827] p-4 sm:p-5 flex flex-col items-center gap-3 transition-colors duration-300"
+                className="drafting-grid rounded-xl border-2 border-[#111827] p-4 sm:p-5 flex flex-col items-center gap-3 overflow-hidden transition-colors duration-300"
               >
                 <div className="flex items-center justify-center gap-3 sm:gap-4 w-full">
                   <img
+                    ref={dogStickerRef}
                     src="/assets/sticker-polaroid-dog.png"
                     alt="Dog sticker preview with active film stock filter"
-                    className="w-28 sm:w-36 h-auto object-contain -rotate-6 transition-all duration-200"
+                    className="w-28 sm:w-36 h-auto object-contain -rotate-6 transition-all duration-200 will-change-transform"
                     style={{
                       filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
                     }}
                   />
                   <img
+                    ref={friendsStickerRef}
                     src="/assets/sticker-polaroid-friends.png"
                     alt="Friends sticker preview with active film stock filter"
-                    className="w-28 sm:w-36 h-auto object-contain rotate-6 transition-all duration-200"
+                    className="w-28 sm:w-36 h-auto object-contain rotate-6 transition-all duration-200 will-change-transform"
                     style={{
                       filter: `${activeFilter.css} drop-shadow(0 12px 16px rgba(17,24,39,0.18))`,
                     }}

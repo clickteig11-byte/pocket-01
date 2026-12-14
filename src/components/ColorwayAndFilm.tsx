@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import {
   CAMERA_COLORWAYS,
@@ -24,13 +24,67 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
   onSelectFilmId,
   onAddBundle,
 }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const leftCardRef = useRef<HTMLDivElement>(null);
+  const rightCardRef = useRef<HTMLDivElement>(null);
+  const previewImgRef = useRef<HTMLImageElement>(null);
+  const [visible, setVisible] = useState(false);
+
   const colorway = CAMERA_COLORWAYS.find((c) => c.id === activeColorway) ?? CAMERA_COLORWAYS[0];
   const film = FILM_PACKS.find((f) => f.id === selectedFilmId) ?? FILM_PACKS[0];
   const bundleTotal = colorway.price + film.price;
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setVisible(true);
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.12 }
+    );
+    obs.observe(el);
+
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const progress = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.4)) / vh));
+
+        if (leftCardRef.current) {
+          leftCardRef.current.style.transform = `translate3d(0, ${(progress * -14).toFixed(2)}px, 0) rotate(${(progress * -0.7).toFixed(2)}deg)`;
+        }
+        if (rightCardRef.current) {
+          rightCardRef.current.style.transform = `translate3d(0, ${(progress * 14).toFixed(2)}px, 0) rotate(${(progress * 0.7).toFixed(2)}deg)`;
+        }
+        if (previewImgRef.current) {
+          previewImgRef.current.style.transform = `translate3d(0, ${(progress * -10).toFixed(2)}px, 0) rotate(${(progress * 4.5).toFixed(2)}deg) scale(${(1 + Math.abs(progress) * 0.03).toFixed(3)})`;
+        }
+      });
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <section
       id="film"
+      ref={sectionRef}
       className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 border-b scroll-mt-16 transition-colors duration-300"
       style={{
         backgroundColor: theme.canvasBg,
@@ -38,10 +92,14 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
       }}
     >
       <div className="max-w-[1380px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div
+          className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 transition-all duration-700 ease-out ${
+            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
+        >
           <div>
             <h2
-              className="font-fredoka font-bold text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.94] tracking-tight transition-colors duration-300"
+              className="font-fredoka font-bold text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.92] tracking-tight transition-colors duration-300"
               style={{ color: theme.headline }}
             >
               PICK YOUR SHELL &amp; ZINK PAPER
@@ -73,7 +131,10 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Interactive Colorway Preview */}
           <div
-            className="lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300"
+            ref={leftCardRef}
+            className={`lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-out will-change-transform ${
+              visible ? 'opacity-100' : 'opacity-0'
+            }`}
             style={{
               backgroundColor: theme.surfaceBg,
               boxShadow: '0 6px 0 #111827',
@@ -110,12 +171,13 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
             </div>
 
             <div
-              className="my-6 aspect-[4/3] drafting-grid rounded-xl border-2 border-[#111827] flex items-center justify-center p-6 transition-colors duration-300"
+              className="my-6 aspect-[4/3] drafting-grid rounded-xl border-2 border-[#111827] flex items-center justify-center p-6 overflow-hidden transition-colors duration-300"
             >
               <img
+                ref={previewImgRef}
                 src={colorway.image}
                 alt={`POCKET 01 ${colorway.name} colorway`}
-                className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
+                className="w-full h-full object-contain transition-transform duration-300 hover:scale-105 will-change-transform"
                 style={{ filter: 'drop-shadow(0 22px 26px rgba(17, 24, 39, 0.22))' }}
               />
             </div>
@@ -163,7 +225,10 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
 
           {/* Right: ZINK Sticky-Back Cartridge Add-On Builder */}
           <div
-            className="lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300"
+            ref={rightCardRef}
+            className={`lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-out will-change-transform ${
+              visible ? 'opacity-100' : 'opacity-0'
+            }`}
             style={{
               backgroundColor: theme.surfaceBg,
               boxShadow: '0 6px 0 #111827',
