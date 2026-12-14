@@ -81,7 +81,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
             }`}
           >
             <h2
-              className="font-fredoka font-bold text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.92] tracking-tight transition-colors duration-300"
+              className="font-fredoka font-bold text-5xl sm:text-6xl lg:text-[5.25rem] xl:text-[5.75rem] uppercase leading-[0.9] tracking-tight transition-colors duration-300"
               style={{ color: theme.headline }}
             >
               POCKET HARDWARE BLUEPRINT

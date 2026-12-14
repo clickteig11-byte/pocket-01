@@ -156,7 +156,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           {/* Layer 2: Giant Centered Background Fredoka Headline (z-10) */}
           <h1
             ref={headlineRef}
-            className="relative z-10 font-fredoka font-bold uppercase text-[clamp(4.8rem,23vw,7rem)] sm:text-[clamp(5.2rem,13.8vw,13rem)] leading-[0.85] tracking-[-0.02em] text-center select-none transition-colors duration-300 will-change-transform"
+            className="relative z-10 font-fredoka font-bold uppercase text-[clamp(4.8rem,23vw,7rem)] sm:text-[clamp(5.6rem,15.5vw,15rem)] leading-[0.84] tracking-[-0.02em] text-center select-none transition-colors duration-300 will-change-transform"
             style={{ color: theme.headline }}
           >
             {[
