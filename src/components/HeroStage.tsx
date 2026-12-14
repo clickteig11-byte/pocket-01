@@ -159,53 +159,70 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             className="relative z-10 font-fredoka font-bold uppercase text-[clamp(4.8rem,23vw,7rem)] sm:text-[clamp(5.2rem,13.8vw,13rem)] leading-[0.85] tracking-[-0.02em] text-center select-none transition-colors duration-300 will-change-transform"
             style={{ color: theme.headline }}
           >
-            <span className="block">SNAP.</span>
-            <span className="block">PRINT.</span>
-            <span className="block">STICK.</span>
+            {[
+              { text: 'SNAP.', delay: '40ms' },
+              { text: 'PRINT.', delay: '110ms' },
+              { text: 'STICK.', delay: '180ms' },
+            ].map((line) => (
+              <span key={line.text} className="block overflow-hidden py-[0.02em]">
+                <span
+                  className="block te-mask-line"
+                  style={{ animationDelay: line.delay }}
+                >
+                  {line.text}
+                </span>
+              </span>
+            ))}
           </h1>
 
           {/* Layer 3 & 4 Composite Rig Centered Over Headline (z-20 above z-10 headline) */}
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
             <div className="relative w-[300px] sm:w-[465px] lg:w-[540px] xl:w-[575px] aspect-[4/3] flex items-center justify-center translate-y-[3%]">
-              {/* Layer 4A: Foreground Tactile Camera Body + Slot-Locked Printing Photo Strip */}
+              {/* Choreographed entrance wrapper so cameraWrapRef rAF 3D transform never fights CSS animation */}
               <div
-                ref={cameraWrapRef}
-                className="relative z-20 w-full h-full flex items-center justify-center will-change-transform"
+                className="w-full h-full te-camera-in"
+                style={{ animationDelay: '160ms' }}
               >
-                <img
-                  src={colorway.image}
-                  alt={`POCKET 01 ${colorway.name} handheld instant-print camera`}
-                  className="relative z-10 w-full h-full object-contain select-none transition-opacity duration-200"
-                  style={{
-                    filter: 'drop-shadow(0 28px 34px rgba(17, 24, 39, 0.24))',
-                  }}
-                />
-
-                {/* Layer 3: Slot-Clipped Portal aligned directly to camera's top slot (+21.4 deg) */}
+                {/* Layer 4A: Foreground Tactile Camera Body + Slot-Locked Printing Photo Strip */}
                 <div
-                  className="absolute z-20 overflow-hidden pointer-events-none flex items-end justify-center"
-                  style={{
-                    left: '46.5%',
-                    bottom: '63.8%',
-                    width: '37.4%',
-                    height: '108%',
-                    transformOrigin: '50% 100%',
-                    transform: 'rotate(21.4deg)',
-                  }}
+                  ref={cameraWrapRef}
+                  className="relative z-20 w-full h-full flex items-center justify-center will-change-transform"
                 >
+                  <img
+                    src={colorway.image}
+                    alt={`POCKET 01 ${colorway.name} handheld instant-print camera`}
+                    className="relative z-10 w-full h-full object-contain select-none transition-opacity duration-200"
+                    style={{
+                      filter: 'drop-shadow(0 28px 34px rgba(17, 24, 39, 0.24))',
+                    }}
+                  />
+
+                  {/* Layer 3: Slot-Clipped Portal aligned directly to camera's top slot (+21.4 deg) */}
                   <div
-                    ref={stripRef}
-                    className="w-full origin-bottom will-change-transform"
-                    style={{ transform: 'translate3d(0, 30%, 0) rotate(-6.2deg) scale(0.96)' }}
+                    className="absolute z-20 overflow-hidden pointer-events-none flex items-end justify-center"
+                    style={{
+                      left: '46.5%',
+                      bottom: '63.8%',
+                      width: '37.4%',
+                      height: '108%',
+                      transformOrigin: '50% 100%',
+                      transform: 'rotate(21.4deg)',
+                    }}
                   >
-                    <img
-                      src="/assets/photo-strip-curling.png"
-                      alt="Three-frame glossy instant photo strip printing from POCKET 01 top slot"
-                      className="w-full h-auto object-contain select-none block"
-                      style={{
-                        filter: 'drop-shadow(0 10px 18px rgba(17, 24, 39, 0.18))',
-                      }}
-                    />
+                    <div
+                      ref={stripRef}
+                      className="w-full origin-bottom will-change-transform"
+                      style={{ transform: 'translate3d(0, 30%, 0) rotate(-6.2deg) scale(0.96)' }}
+                    >
+                      <img
+                        src="/assets/photo-strip-curling.png"
+                        alt="Three-frame glossy instant photo strip printing from POCKET 01 top slot"
+                        className="w-full h-auto object-contain select-none block"
+                        style={{
+                          filter: 'drop-shadow(0 10px 18px rgba(17, 24, 39, 0.18))',
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -216,12 +233,14 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 className="hidden sm:block absolute z-[25] -left-[14%] bottom-[1%] w-[134px] lg:w-[162px] will-change-transform"
                 style={{ transform: 'rotate(-14deg)' }}
               >
-                <img
-                  src="/assets/sticker-polaroid-dog.png"
-                  alt="Peeling instant sticker of happy Jack Russell terrier"
-                  className="w-full h-auto object-contain select-none"
-                  style={{ filter: 'drop-shadow(0 16px 22px rgba(17, 24, 39, 0.22))' }}
-                />
+                <div className="te-sticker-in" style={{ animationDelay: '320ms' }}>
+                  <img
+                    src="/assets/sticker-polaroid-dog.png"
+                    alt="Peeling instant sticker of happy Jack Russell terrier"
+                    className="w-full h-auto object-contain select-none"
+                    style={{ filter: 'drop-shadow(0 16px 22px rgba(17, 24, 39, 0.22))' }}
+                  />
+                </div>
               </div>
 
               {/* Layer 4C: Right Friends Selfie Sticker (z-25) */}
@@ -230,12 +249,14 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 className="hidden sm:block absolute z-[25] -right-[14%] top-[35%] w-[128px] lg:w-[156px] will-change-transform"
                 style={{ transform: 'rotate(12deg)' }}
               >
-                <img
-                  src="/assets/sticker-polaroid-friends.png"
-                  alt="Peeling instant sticker of two smiling friends"
-                  className="w-full h-auto object-contain select-none"
-                  style={{ filter: 'drop-shadow(0 16px 22px rgba(17, 24, 39, 0.22))' }}
-                />
+                <div className="te-sticker-in" style={{ animationDelay: '390ms' }}>
+                  <img
+                    src="/assets/sticker-polaroid-friends.png"
+                    alt="Peeling instant sticker of two smiling friends"
+                    className="w-full h-auto object-contain select-none"
+                    style={{ filter: 'drop-shadow(0 16px 22px rgba(17, 24, 39, 0.22))' }}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -245,59 +266,67 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         <div className="relative z-30 max-w-[1380px] w-full mx-auto flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4">
           {/* Left: Tactile Test Shutter + Quick Shell Color Keycaps */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-            <button
-              type="button"
-              onClick={handleTestShutter}
-              onMouseEnter={() => setShutterHover(true)}
-              onMouseLeave={() => setShutterHover(false)}
-              className="tactile-keycap inline-flex items-center gap-2 font-bold text-xs tracking-wider px-4 py-2.5 rounded-xl"
-              style={{
-                backgroundColor: shutterHover ? theme.shutterHoverBg : theme.shutterBg,
-                color: theme.shutterText,
-              }}
-            >
-              <Camera className="w-4 h-4" />
-              <span>TEST SHUTTER</span>
-            </button>
+            <div className="te-pop-in" style={{ animationDelay: '380ms' }}>
+              <button
+                type="button"
+                onClick={handleTestShutter}
+                onMouseEnter={() => setShutterHover(true)}
+                onMouseLeave={() => setShutterHover(false)}
+                className="tactile-keycap inline-flex items-center gap-2 font-bold text-xs tracking-wider px-4 py-2.5 rounded-xl"
+                style={{
+                  backgroundColor: shutterHover ? theme.shutterHoverBg : theme.shutterBg,
+                  color: theme.shutterText,
+                }}
+              >
+                <Camera className="w-4 h-4" />
+                <span>TEST SHUTTER</span>
+              </button>
+            </div>
 
             <div
               role="radiogroup"
               aria-label="Camera edition colorway"
-              className="inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 border-2 border-[#111827] transition-colors duration-300"
+              className="te-pop-in inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 border-2 border-[#111827] transition-colors duration-300"
               style={{
                 backgroundColor: theme.surfaceBg,
                 boxShadow: '0 4px 0 #111827',
+                animationDelay: '440ms',
               }}
             >
-              {CAMERA_COLORWAYS.map((c) => {
+              {CAMERA_COLORWAYS.map((c, idx) => {
                 const active = c.id === activeColorway;
                 return (
-                  <button
+                  <div
                     key={c.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    aria-label={c.name}
-                    title={c.name}
-                    onClick={() => onSelectColorway(c.id)}
-                    className={`relative w-7 h-7 rounded-lg border-2 border-[#111827] flex items-center justify-center transition-all duration-150 active:translate-y-[2px] focus-visible:outline-2 focus-visible:outline-[#111827] focus-visible:outline-offset-2 ${
-                      active ? '-translate-y-0.5' : 'hover:-translate-y-0.5 opacity-85 hover:opacity-100'
-                    }`}
-                    style={{
-                      backgroundColor: c.swatchHex,
-                      boxShadow: active ? '0 3px 0 #111827' : '0 2px 0 #111827',
-                    }}
+                    className="te-pop-in"
+                    style={{ animationDelay: `${470 + idx * 45}ms` }}
                   >
-                    {active && (
-                      <span
-                        className="w-2.5 h-2.5 rounded-sm border border-[#111827]"
-                        style={{
-                          backgroundColor: c.id === 'chalk' ? '#111827' : '#FFFFFF',
-                        }}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      aria-label={c.name}
+                      title={c.name}
+                      onClick={() => onSelectColorway(c.id)}
+                      className={`relative w-7 h-7 rounded-lg border-2 border-[#111827] flex items-center justify-center transition-all duration-150 active:translate-y-[2px] focus-visible:outline-2 focus-visible:outline-[#111827] focus-visible:outline-offset-2 ${
+                        active ? '-translate-y-0.5' : 'hover:-translate-y-0.5 opacity-85 hover:opacity-100'
+                      }`}
+                      style={{
+                        backgroundColor: c.swatchHex,
+                        boxShadow: active ? '0 3px 0 #111827' : '0 2px 0 #111827',
+                      }}
+                    >
+                      {active && (
+                        <span
+                          className="w-2.5 h-2.5 rounded-sm border border-[#111827]"
+                          style={{
+                            backgroundColor: c.id === 'chalk' ? '#111827' : '#FFFFFF',
+                          }}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </div>
                 );
               })}
             </div>
@@ -306,11 +335,12 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           {/* Right: ZERO INK Spec Keycap + Tactile 3D Pre-Order CTA */}
           <div className="flex flex-col items-center sm:items-end gap-2.5">
             <div
-              className="inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider border-2 border-[#111827] transition-colors duration-300"
+              className="te-pop-in inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider border-2 border-[#111827] transition-colors duration-300"
               style={{
                 backgroundColor: theme.surfaceBg,
                 color: theme.ink,
                 boxShadow: '0 3px 0 #111827',
+                animationDelay: '460ms',
               }}
             >
               <span
@@ -321,20 +351,22 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               <span>ZERO INK // 2-SEC PRINT</span>
             </div>
 
-            <button
-              type="button"
-              onClick={onPreOrder}
-              className="tactile-btn font-bold text-sm sm:text-base tracking-wide px-7 sm:px-9 py-3.5 rounded-xl inline-flex items-center gap-2.5 whitespace-nowrap tabular-nums"
-            >
-              {theme.id === 'chalk' && (
-                <span
-                  className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
-                  style={{ backgroundColor: theme.ctaAccentDot }}
-                  aria-hidden="true"
-                />
-              )}
-              <span>PRE-ORDER — ${colorway.price}</span>
-            </button>
+            <div className="te-pop-in" style={{ animationDelay: '520ms' }}>
+              <button
+                type="button"
+                onClick={onPreOrder}
+                className="tactile-btn font-bold text-sm sm:text-base tracking-wide px-7 sm:px-9 py-3.5 rounded-xl inline-flex items-center gap-2.5 whitespace-nowrap tabular-nums"
+              >
+                {theme.id === 'chalk' && (
+                  <span
+                    className="w-2.5 h-2.5 rounded-sm border border-[#111827] shrink-0"
+                    style={{ backgroundColor: theme.ctaAccentDot }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span>PRE-ORDER — ${colorway.price}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

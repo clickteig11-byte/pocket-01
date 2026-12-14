@@ -47,7 +47,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
       ([entry]) => {
         if (entry.isIntersecting) setVisible(true);
       },
-      { threshold: 0.12 }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
     obs.observe(el);
 
@@ -93,7 +93,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
     >
       <div className="max-w-[1380px] mx-auto">
         <div
-          className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 transition-all duration-700 ease-out ${
+          className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 transition-[opacity,transform] duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
             visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
@@ -131,15 +131,18 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Interactive Colorway Preview */}
           <div
-            ref={leftCardRef}
-            className={`lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-out will-change-transform ${
-              visible ? 'opacity-100' : 'opacity-0'
+            className={`lg:col-span-6 flex transition-[opacity,transform] duration-700 delay-75 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
-            style={{
-              backgroundColor: theme.surfaceBg,
-              boxShadow: '0 6px 0 #111827',
-            }}
           >
+            <div
+              ref={leftCardRef}
+              className="w-full rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 will-change-transform"
+              style={{
+                backgroundColor: theme.surfaceBg,
+                boxShadow: '0 6px 0 #111827',
+              }}
+            >
             <div className="flex items-center justify-between gap-4">
               <div>
                 <span
@@ -221,19 +224,23 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                 );
               })}
             </div>
+            </div>
           </div>
 
           {/* Right: ZINK Sticky-Back Cartridge Add-On Builder */}
           <div
-            ref={rightCardRef}
-            className={`lg:col-span-6 rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-out will-change-transform ${
-              visible ? 'opacity-100' : 'opacity-0'
+            className={`lg:col-span-6 flex transition-[opacity,transform] duration-700 delay-150 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
-            style={{
-              backgroundColor: theme.surfaceBg,
-              boxShadow: '0 6px 0 #111827',
-            }}
           >
+            <div
+              ref={rightCardRef}
+              className="w-full rounded-2xl border-2 border-[#111827] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 will-change-transform"
+              style={{
+                backgroundColor: theme.surfaceBg,
+                boxShadow: '0 6px 0 #111827',
+              }}
+            >
             <div>
               <div className="flex items-center justify-between gap-4 mb-5">
                 <h3
@@ -264,7 +271,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                       role="radio"
                       aria-checked={selected}
                       onClick={() => onSelectFilmId(pack.id)}
-                      className="w-full text-left p-4 rounded-xl border-2 border-[#111827] transition-all duration-150 flex items-center justify-between gap-4 active:translate-y-[2px]"
+                      className="w-full text-left p-4 rounded-xl border-2 border-[#111827] transition-all duration-150 flex items-center justify-between gap-4 hover:-translate-y-0.5 active:translate-y-[2px]"
                       style={{
                         backgroundColor: selected ? theme.surfaceTint : theme.surfaceBg,
                         boxShadow: selected ? '0 4px 0 #111827' : '0 2px 0 #111827',
@@ -366,6 +373,7 @@ export const ColorwayAndFilm: React.FC<ColorwayAndFilmProps> = ({
                 />
                 <span>PRE-ORDER BUNDLE — ${bundleTotal}</span>
               </button>
+            </div>
             </div>
           </div>
         </div>

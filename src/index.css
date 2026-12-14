@@ -63,12 +63,12 @@ body {
   color: var(--cta-text);
   border: 2.5px solid #111827;
   box-shadow: 0 5px 0 #111827;
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 260ms ease;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
 }
 
 .tactile-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 0 #111827;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #111827;
 }
 
 .tactile-btn:active {
@@ -79,12 +79,12 @@ body {
 .tactile-keycap {
   border: 2px solid #111827;
   box-shadow: 0 4px 0 #111827;
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 200ms ease;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, color 200ms ease;
 }
 
 .tactile-keycap:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 0 #111827;
+  transform: translateY(-1.5px);
+  box-shadow: 0 5.5px 0 #111827;
 }
 
 .tactile-keycap:active {
@@ -110,3 +110,124 @@ body {
 .flash-burst {
   animation: shutterFlash 380ms ease-out forwards;
 }
+
+/* ==========================================================================
+   Braun / Teenage Engineering Choreographed Page-Load Sequence (~900ms)
+   ========================================================================== */
+
+@keyframes teMaskLineIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes teNavIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes teCameraIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tePopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes teStickerPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes teDrawerIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.te-mask-line {
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  animation: teMaskLineIn 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.te-nav-in {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  animation: teNavIn 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.te-camera-in {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.93);
+  animation: teCameraIn 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.te-pop-in {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.92);
+  animation: tePopIn 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.te-sticker-in {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.84);
+  animation: teStickerPopIn 480ms cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+}
+
+.te-drawer-in {
+  animation: teDrawerIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .te-mask-line,
+  .te-nav-in,
+  .te-camera-in,
+  .te-pop-in,
+  .te-sticker-in,
+  .te-drawer-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

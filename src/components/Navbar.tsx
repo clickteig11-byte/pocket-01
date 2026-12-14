@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, on
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`te-nav-in fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled ? 'backdrop-blur-md border-b-2' : 'border-b-0'
       }`}
       style={{
@@ -47,12 +47,12 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, on
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="inline-flex items-center gap-2.5 group focus:outline-none"
+          className="inline-flex items-center gap-2.5 group focus:outline-none transition-transform duration-150 active:translate-y-[1px]"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 36 28"
-            className="w-7 h-5 shrink-0 transition-colors duration-300"
+            className="w-7 h-5 shrink-0 transition-all duration-300 group-hover:-rotate-3"
             style={{ color: theme.headline }}
             fill="currentColor"
           >
@@ -77,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, on
           <button
             type="button"
             onClick={() => onScrollTo('specs')}
-            className="transition-opacity duration-150 hover:opacity-75"
+            className="transition-all duration-150 hover:opacity-75 active:translate-y-[1px]"
           >
             SPECS
           </button>
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, on
           <button
             type="button"
             onClick={() => onScrollTo('film')}
-            className="transition-opacity duration-150 hover:opacity-75"
+            className="transition-all duration-150 hover:opacity-75 active:translate-y-[1px]"
           >
             FILM
           </button>
@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, cartCount, onScrollTo, on
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-2 transition-opacity duration-150 hover:opacity-80"
+            className="inline-flex items-center gap-2 transition-all duration-150 hover:opacity-80 active:translate-y-[1px]"
           >
             <span>PRE-ORDER</span>
             {cartCount > 0 ? (

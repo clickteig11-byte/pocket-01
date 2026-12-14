@@ -28,7 +28,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
       ([entry]) => {
         if (entry.isIntersecting) setVisible(true);
       },
-      { threshold: 0.12 }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
     obs.observe(el);
 
@@ -76,7 +76,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
         <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left: Hardware Blueprint Specs */}
           <div
-            className={`lg:col-span-7 transition-all duration-700 ease-out ${
+            className={`lg:col-span-7 transition-[opacity,transform] duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
               visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
@@ -103,9 +103,12 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
               {CAMERA_SPECS.map((row, idx) => (
                 <div
                   key={row.label}
-                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 transition-colors duration-300"
+                  className={`p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 transition-[opacity,transform,background-color] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
+                    visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+                  }`}
                   style={{
                     borderBottom: idx < CAMERA_SPECS.length - 1 ? '2px solid #111827' : 'none',
+                    transitionDelay: visible ? `${80 + idx * 55}ms` : '0ms',
                   }}
                 >
                   <div>
@@ -132,7 +135,7 @@ export const SpecsSection: React.FC<SpecsSectionProps> = ({ theme }) => {
 
           {/* Right: Live Viewfinder Sticker Dial Preview + In The Box */}
           <div
-            className={`lg:col-span-5 flex flex-col gap-6 transition-all duration-700 delay-100 ease-out ${
+            className={`lg:col-span-5 flex flex-col gap-6 transition-[opacity,transform] duration-700 delay-150 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
               visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >

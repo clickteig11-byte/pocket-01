@@ -57,7 +57,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md h-full border-l-2 border-[#111827] flex flex-col justify-between p-6 overflow-y-auto transition-colors duration-300"
+        className="te-drawer-in w-full max-w-md h-full border-l-2 border-[#111827] flex flex-col justify-between p-6 overflow-y-auto transition-colors duration-300"
         style={{
           backgroundColor: theme.canvasBg,
           color: theme.ink,
